@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "autoclick",
+  "version": "1.0.0",
+  "name": "Auto Click",
+  "description": "Toggleable auto right click (hold).",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.autoclick.AutoClickClient"] },
+  "mixins": ["autoclick.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
