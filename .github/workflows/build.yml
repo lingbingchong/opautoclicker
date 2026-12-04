@@ -11,19 +11,13 @@ jobs:
           java-version: 25
       - name: Build mod
         run: |
-          for z in *.zip; do
-            if [ -f "$z" ]; then unzip -o -q "$z"; fi
-          done
-          G=$(find . -name gradlew -type f | head -n 1)
-          if [ -z "$G" ]; then
-            echo "::error::gradlew is missing. Upload the mod files or the zip."
-            exit 1
-          fi
-          cd "$(dirname "$G")"
+          Z=$(ls autoclick-v120*.zip | head -n 1)
+          unzip -q "$Z" -d "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src/autoclick"
           bash gradlew build
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp build/libs/*.jar "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v6
         with:
-          name: autoclick-mod
+          name: autoclick-v120
           path: out/*.jar
